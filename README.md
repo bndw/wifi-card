@@ -21,6 +21,8 @@ docker run --rm -p 8080:80 bndw/wifi-card
 
 Then open http://localhost:8080.
 
+Or download `site.tar.gz` from [Releases](https://github.com/bndw/wifi-card/releases) and serve its files from any static file server.
+
 ## Development
 
 With [Yarn](https://yarnpkg.com/) installed, start the live-reload server on http://localhost:3000:
