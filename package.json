@@ -1,6 +1,5 @@
 {
   "name": "wifi-card",
-  "version": "0.1.0",
   "private": true,
   "dependencies": {
     "i18next": "^26",
