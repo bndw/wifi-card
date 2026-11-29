@@ -29,10 +29,10 @@ Run `make fmt.write` before committing. The pre-commit hook and CI both fail on 
 
 ## Publishing
 
-There are two ways this project gets published, and they are independent:
+There are two ways this project gets published:
 
 - **Every push to `master`** builds the Docker image and pushes `bndw/wifi-card:latest` and `bndw/wifi-card:<short-sha>` to Docker Hub. Merging a PR publishes it.
-- **Pushing a `v*` tag** creates a GitHub release with the static build (`site.tar.gz` and `site.tar.gz.sha256`) attached. A tag does not publish a Docker image.
+- **Pushing a `vX.Y.Z` tag** creates a GitHub release with the static build (`site.tar.gz` and `site.tar.gz.sha256`) attached, and pushes `bndw/wifi-card:X.Y.Z` to Docker Hub. It doesn't move `:latest`.
 
 ## Releases
 
@@ -51,6 +51,6 @@ The git tag is the only record of the version. There's no version in `package.js
   git push origin vX.Y.Z
   ```
 
-- Then check that the `release` workflow run passed and that the release has both assets.
+- Then check that the `release` and `ci` workflow runs passed, that the release has both assets, and that `bndw/wifi-card:X.Y.Z` is on Docker Hub.
 
 **Agents: never create or push a tag unless the maintainer explicitly asks for that release.** A tag publishes a public release that people download. Suggesting a release is fine; cutting one isn't.
