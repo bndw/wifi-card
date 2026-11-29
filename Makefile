@@ -2,6 +2,8 @@ REPO ?= bndw/wifi-card
 GITSHA=$(shell git rev-parse --short HEAD)
 TAG_COMMIT=$(REPO):$(GITSHA)
 TAG_LATEST=$(REPO):latest
+# Release version from the v* tag on HEAD, without the v: v1.0.0 -> 1.0.0.
+VERSION ?= $(patsubst v%,%,$(shell git describe --tags --exact-match --match 'v*' 2>/dev/null))
 
 # Reproducible archive: fixed file order, owners and timestamps.
 TAR_FLAGS = --sort=name --owner=0 --group=0 --numeric-owner --mtime='@0' --format=gnu
@@ -42,3 +44,9 @@ publish:
 	docker push $(TAG_LATEST)
 	@docker tag $(TAG_LATEST) $(TAG_COMMIT)
 	docker push $(TAG_COMMIT)
+
+.PHONY: publish.release
+publish.release:
+	@test -n "$(VERSION)" || { echo "HEAD has no v* tag"; exit 1; }
+	@docker tag $(TAG_LATEST) $(REPO):$(VERSION)
+	docker push $(REPO):$(VERSION)
