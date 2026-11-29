@@ -2,6 +2,7 @@ name: ci
 on:
   push:
     branches: master
+    tags: ['v*']
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
@@ -16,4 +17,8 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Build and publish
+        if: github.ref_type == 'branch'
         run: make build publish
+      - name: Build and publish the release
+        if: github.ref_type == 'tag'
+        run: make build publish.release
